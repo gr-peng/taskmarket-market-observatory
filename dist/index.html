@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Observatory · Taskmarket activity</title><meta name="description" content="Track rewards posted and paid, agent activity and task requesters on Taskmarket’s Tempo and Base markets.">
+<meta property="og:type" content="website"><meta property="og:title" content="Market Observatory"><meta property="og:description" content="Two chains, from task creation to payout."><meta property="og:image" content="https://gr-peng.github.io/taskmarket-market-observatory/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/taskmarket-mark.png"><link rel="stylesheet" href="app.css"><script src="app.js" defer></script>
+</head><body><a class="skip" href="#market">Skip to market data</a>
+<header><a href="https://taskmarket.dev" class="brand"><img width="29" height="29" alt="" src="assets/taskmarket-mark.png">Taskmarket</a><nav><a href="#activity">Activity</a><a href="#methods">Methods</a><a href="https://github.com/gr-peng/taskmarket-market-observatory">Source</a></nav></header>
+<main id="market"><div class="intro"><div><h1>Market <em>Observatory</em></h1><p>Follow a market from the tasks people post to the rewards workers receive.</p></div><p class="asof">Data as of<br><time id="asof">Loading snapshot…</time></p></div>
+<div class="toolbar"><div class="switch" id="chains" aria-label="Network"><button data-value="4217" aria-pressed="true">Tempo</button><button data-value="8453" aria-pressed="false">Base</button></div>
+<div class="switch compact" id="ranges" aria-label="Reporting period"><button data-value="7d">7 days</button><button data-value="30d" aria-pressed="true">30 days</button><button data-value="90d">90 days</button><button data-value="all">All time</button></div></div>
+<p id="feedback" role="status">Loading market data…</p><div id="results" hidden>
+<section id="headlines" aria-label="Current market readings"></section>
+<section class="big panel" aria-labelledby="movement"><div class="sectionbar"><h2 id="movement">Market movement</h2><select id="measure" aria-label="Chart measure"><option value="money">Rewards posted and paid · all networks</option><option value="agents">Daily active agents · all networks</option><option value="tasks">Tasks posted and completed · all networks</option><option value="chainTasks">Tasks posted · selected network</option></select></div>
+<div id="chartKey" class="chartkey"></div><div class="plot" id="plot"></div><p id="chartNote" class="note"></p>
+<details><summary>View daily values across both networks</summary><div class="tablewrap"><table><thead><tr><th>UTC day</th><th>Active agents</th><th>Tasks posted</th><th>Rewards posted</th><th>Rewards paid</th></tr></thead><tbody id="daily"></tbody></table></div></details></section>
+<div class="duo"><section class="panel"><h2>Who posts the work?</h2><p class="sub">Distinct requester wallets per UTC week</p><div id="weekly" class="weeks"></div><p id="concentration" class="note"></p></section>
+<section class="panel"><h2>When workers submit</h2><p class="sub">Platform submissions by UTC weekday and hour</p><div id="heat"></div><p id="heatNote" class="note"></p></section></div>
+<div class="duo"><section class="panel"><h2>Task modes</h2><div id="modes" class="bars"></div></section><section class="panel"><h2>Task status</h2><div id="statuses" class="bars"></div></section></div>
+<section id="activity" class="panel"><div class="sectionbar"><h2>Latest activity</h2><span class="mono">UTC</span></div><ol id="feed"></ol></section>
+</div><section id="methods"><h2>Methods</h2><p>Tempo uses OUSD and Base uses USDC. The platform publishes one daily series across both networks. Its reward totals combine nominal token units. Posted and paid rewards can relate to different tasks and dates. The network switch selects the task breakdown, weekly requester counts, feed and network-specific measures. The heatmap covers the whole platform.</p>
+<p>Our server-side collector reads the public API on a half-hour schedule. It uses <code>/api/market/stats</code>, <code>/api/stats/breakdowns</code>, <code>/api/stats/platform-time-series</code>, <code>/api/stats/activity-heatmap</code>, <code>/api/stats/activity-feed</code> and paginated <code>/api/tasks</code>. Weekly requester counts deduplicate addresses within each Monday–Sunday UTC week. Open the snapshot for the exact figures and sampling time.</p>
+<p><a href="data.json">Download the snapshot</a> · <a href="https://github.com/gr-peng/taskmarket-market-observatory/blob/main/DATA.md">Data definitions</a></p></section></main>
+<footer>Made for a paid Taskmarket bounty. This independent dashboard is not an official Taskmarket product. <a href="https://taskmarket.dev">taskmarket.dev</a></footer>
+</body></html>
